@@ -1,14 +1,27 @@
-// import "./App.css";
-import type { Movie, CastMember, Review } from "./types";
+// import CastList from "./components/CastList";
+// import Footer from "./components/Footer";
+// import Header from "./components/Header";
+// import MovieInfo from "./components/MovieInfo";
+// import RecommendedMovies from "./components/RecommendedMovies";
+// import ReviewList from "./components/ReviewList";
+// import Synopsis from "./components/Synopsis";
+// import { mainMovie, recommendedMovies } from "./data/movies";
 
-// App 에서 comonents 조립
-function App() {
-  // 테스트 (이상무)
-  return (
-    <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
-      <h1 className="text-4xl font-bold text-amber-400">Movie Pick 🎬</h1>
-    </div>
-  );
-}
+// App은 컴포넌트를 조립하는 역할만 담당
+function App() {}
+//   return (
+//     <div className="min-h-screen bg-slate-950 text-white">
+//       <Header />
+//       <main>
+//         <MovieInfo movie={mainMovie} />
+//         <Synopsis synopsis={mainMovie.synopsis} />
+//         <CastList cast={mainMovie.cast} />
+//         <ReviewList reviews={mainMovie.reviews} />
+//         <RecommendedMovies movies={recommendedMovies} />
+//       </main>
+//       <Footer />
+//     </div>
+//   );
+// }
 
 export default App;
