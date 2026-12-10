@@ -1,12 +1,12 @@
 import type { Movie } from "../types";
 
-import daybreakPoster from "./images/daybreak.jpg";
-import avengersPoster from "./images/avengers-wide.jpg";
-import snowPoster from "./images/snow-wide.jpg";
-import chiikawaPoster from "./images/chiikawa-wide.jpg";
-import Henderson from "./images/henderson.jpg";
-import kane from "./images/kane.jpg";
-import Dave from "./images/dave.jpg";
+import daybreakPoster from "/images/daybreak.jpg";
+import avengersPoster from "/images/avengers-wide.jpg";
+import snowPoster from "/images/snow-wide.jpg";
+import chiikawaPoster from "/images/chiikawa-wide.jpg";
+import Henderson from "/images/henderson.jpg";
+import kane from "/images/kane.jpg";
+import Dave from "/images/dave.jpg";
 
 export const movies: Movie[] = [
   // ── 메인 영화 ──
