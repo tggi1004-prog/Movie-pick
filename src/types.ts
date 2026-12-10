@@ -1,3 +1,14 @@
+// Union 타입 추가
+export type LoadStatus = "loading" | "success" | "error"; // 불러오기 상태
+export type ViewMode = "list" | "detail"; // 지금 보이는 화면
+
+// 리뷰 작성 폼용 타입
+export type ReviewInput = {
+  author: string;
+  rating: number;
+  content: string;
+};
+
 // ① Union 타입
 export type Genre =
   | "SF/판타지"
