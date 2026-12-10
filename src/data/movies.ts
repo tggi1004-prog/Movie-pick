@@ -22,7 +22,7 @@ export const movies: Movie[] = [
     runtime: 38,
     director: "괴물연구소",
     synopsis:
-      "태양이 뜨는 순간 세상은 녹아내리고 인간은 괴물이 된다. 햇빛이 곧 죽음인 지옥, 인류 멸망의 카운트다운이 지금 시작된다.",
+      "태양이 뜨는 순간 세상은 녹아내리고 인간은 괴물이 된다. \n 햇빛이 곧 죽음인 지옥, 인류 멸망의 카운트다운이 지금 시작된다.",
     posterUrl: daybreakPoster,
     cast: [
       { id: 1, character: "데이브", isLead: true, photoUrl: Dave },
