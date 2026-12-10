@@ -1,7 +1,7 @@
 import type { Movie } from "../types";
 
-import scp001Poster from "./images/scp001.jpg";
-import avengersPoster from "./images/avengers.png";
+import daybreakPoster from "./images/daybreak.jpg";
+import avengersPoster from "./images/avengers.jpg";
 import snowPoster from "./images/snow.jpg";
 import chiikawaPoster from "./images/chiikawa.jpg";
 
@@ -20,7 +20,7 @@ export const movies: Movie[] = [
     director: "괴물연구소",
     synopsis:
       "태양이 뜨는 순간 세상은 녹아내리고 인간은 괴물이 된다. 햇빛이 곧 죽음인 지옥, 인류 멸망의 카운트다운이 지금 시작된다.",
-    posterUrl: scp001Poster,
+    posterUrl: daybreakPoster,
     cast: [
       { id: 1, name: "UNKNOWN", character: "데이브", isLead: true },
       { id: 2, name: "UNKNOWN", character: "제이든 박사", isLead: true },
