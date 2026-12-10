@@ -34,9 +34,9 @@ export type Movie = {
 /* 출연진 정보 */
 export type CastMember = {
   id: number;
-  name: string; // 출연진 이름
   character: string; // 역할
   isLead: boolean; // 주연 여부
+  photoUrl: string; // 출연진 사진
 };
 
 /** 관람객 리뷰 정보 */

@@ -5,7 +5,7 @@ import MovieInfo from "./components/MovieInfo";
 import CastList from "./components/CastList";
 import ReviewList from "./components/ReviewList";
 import RecommendedMovies from "./components/RecommendedMovies";
-import { mainMovie } from "./data/movies";
+import { mainMovie, recommendedMovies } from "./data/movies";
 
 // App은 컴포넌트를 조립하는 역할만 담당
 function App() {

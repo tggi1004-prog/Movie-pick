@@ -1,9 +1,12 @@
 import type { Movie } from "../types";
 
 import daybreakPoster from "./images/daybreak.jpg";
-import avengersPoster from "./images/avengers.jpg";
-import snowPoster from "./images/snow.jpg";
-import chiikawaPoster from "./images/chiikawa.jpg";
+import avengersPoster from "./images/avengers-wide.jpg";
+import snowPoster from "./images/snow-wide.jpg";
+import chiikawaPoster from "./images/chiikawa-wide.jpg";
+import Henderson from "./images/henderson.jpg";
+import kane from "./images/kane.jpg";
+import Dave from "./images/dave.jpg";
 
 export const movies: Movie[] = [
   // ── 메인 영화 ──
@@ -22,11 +25,9 @@ export const movies: Movie[] = [
       "태양이 뜨는 순간 세상은 녹아내리고 인간은 괴물이 된다. 햇빛이 곧 죽음인 지옥, 인류 멸망의 카운트다운이 지금 시작된다.",
     posterUrl: daybreakPoster,
     cast: [
-      { id: 1, name: "UNKNOWN", character: "데이브", isLead: true },
-      { id: 2, name: "UNKNOWN", character: "제이든 박사", isLead: true },
-      { id: 3, name: "UNKNOWN", character: "케인 박사", isLead: true },
-      { id: 4, name: "UNKNOWN", character: "핸더슨", isLead: true },
-      { id: 5, name: "UNKNOWN", character: "리사", isLead: false },
+      { id: 1, character: "데이브", isLead: true, photoUrl: Dave },
+      { id: 2, character: "케인 박사", isLead: false, photoUrl: kane },
+      { id: 3, character: "핸더슨", isLead: false, photoUrl: Henderson },
     ],
     reviews: [
       {

@@ -14,10 +14,14 @@ function RecommendedMovies({ movies }: RecommendedMoviesProps) {
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {/* 추천 영화 카드 1 */}
         <article className="group overflow-hidden rounded-2xl bg-white/5 transition hover:-translate-y-1 hover:bg-white/10">
-          <div
-            className={`${movies[0].posterUrl} flex aspect-video items-end p-4`}
-          >
-            <span className="rounded bg-black/40 px-2 py-0.5 text-xs">
+          <div className="relative">
+            {" "}
+            <img
+              src={movies[0].posterUrl}
+              alt={`${movies[0].title} 포스터`}
+              className="aspect-[3/2] w-full object-cover" // 3/3 → 2/1
+            />
+            <span className="absolute bottom-3 left-3 rounded bg-black/60 px-2 py-0.5 text-xs">
               {movies[0].status}
             </span>
           </div>
@@ -33,9 +37,12 @@ function RecommendedMovies({ movies }: RecommendedMoviesProps) {
 
         {/* 추천 영화 카드 2 */}
         <article className="group overflow-hidden rounded-2xl bg-white/5 transition hover:-translate-y-1 hover:bg-white/10">
-          <div
-            className={`${movies[1].posterUrl} flex aspect-video items-end p-4`}
-          >
+          <div className="relative">
+            <img
+              src={movies[1].posterUrl}
+              alt={`${movies[1].title} 포스터`}
+              className="aspect-[3/2] w-full object-cover" // 3/3 → 2/1
+            />
             <span className="rounded bg-black/40 px-2 py-0.5 text-xs">
               {movies[1].status}
             </span>
@@ -52,9 +59,12 @@ function RecommendedMovies({ movies }: RecommendedMoviesProps) {
 
         {/* 추천 영화 카드 3 */}
         <article className="group overflow-hidden rounded-2xl bg-white/5 transition hover:-translate-y-1 hover:bg-white/10">
-          <div
-            className={`${movies[2].posterUrl} flex aspect-video items-end p-4`}
-          >
+          <div className="relative">
+            <img
+              src={movies[2].posterUrl}
+              alt={`${movies[2].title} 포스터`}
+              className="aspect-[3/2] w-full object-cover" // 3/3 → 2/1
+            />
             <span className="rounded bg-black/40 px-2 py-0.5 text-xs">
               {movies[2].status}
             </span>
