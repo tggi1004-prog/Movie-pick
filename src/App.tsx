@@ -1,7 +1,7 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { useEffect, useState } from "react";
-import type { Genre, LoadStatus, Movie } from "./types";
+import type { Genre, LoadStatus, Movie, Review, ReviewInput } from "./types";
 import GenreFilter from "./components/GenreFilter";
 import MovieInfo from "./components/MovieInfo";
 import Synopsis from "./components/Synopsis";
@@ -9,10 +9,8 @@ import CastList from "./components/CastList";
 import ReviewList from "./components/ReviewList";
 import MovieList from "./components/MovieList";
 import SearchBar from "./components/SearchBar";
+import ReviewForm from "./components/ReviewForm";
 
-// App은 컴포넌트를 조립하는 역할만 담당
-// const [movies, setMovies] = useState<Movie[]>([]);
-//     값       값을 바꾸는 함수              처음 값
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
@@ -36,7 +34,22 @@ function App() {
     setTab(t);
     setSelectedId(null);
   }
+  // 7단계
+  function addReview(movieId: number, input: ReviewInput) {
+    const newReview: Review = {
+      id: Date.now(), // 겹치지 않는 번호
+      ...input, // author, rating, content
+      createdAt: new Date().toISOString().slice(0, 10), // "2026-12-11"
+      likes: 0,
+    };
+    setMovies((prev) =>
+      prev.map((m) =>
+        m.id === movieId ? { ...m, reviews: [...m.reviews, newReview] } : m,
+      ),
+    );
+  }
 
+  //===========================
   async function loadMovies() {
     setStatus("loading");
     try {
@@ -51,9 +64,14 @@ function App() {
   }
 
   // ======================================
+  // 처음 한 번만: 영화 불러오기
+  useEffect(() => {
+    loadMovies();
+  }, []);
+
+  // 찜이 바뀔 때마다: 저장
   useEffect(() => {
     localStorage.setItem("movie-pick-favorites", JSON.stringify(favoriteIds));
-    loadMovies();
   }, [favoriteIds]);
 
   if (status === "loading") return <p>불러오는 중...</p>;
@@ -99,6 +117,7 @@ function App() {
           <Synopsis synopsis={selected.synopsis} />
           <CastList cast={selected.cast} />
           <ReviewList reviews={selected.reviews} />
+          <ReviewForm onAdd={(input) => addReview(selected.id, input)} />
           <button onClick={() => toggleFavorite(selected.id)}>
             {favoriteIds.includes(selected.id) ? "♥ 찜 해제" : "♡ 찜하기"}
           </button>
