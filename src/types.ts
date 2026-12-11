@@ -37,7 +37,7 @@ export type Movie = {
   runtime: number; // 분 단위
   director: string; // 감독
   synopsis: string; // 줄거리
-  posterUrl: string; // 포스터 배경 Tailwind 클래스
+  posterUrl: string; // 포스터 배경 이미지
   cast: CastMember[]; // 출연진
   reviews: Review[]; // 리뷰
 };
