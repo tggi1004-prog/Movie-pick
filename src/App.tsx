@@ -19,6 +19,14 @@ function App() {
   const [keyword, setKeyword] = useState<string>("");
   const [genre, setGenre] = useState<Genre | "전체">("전체");
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [tab, setTab] = useState<"전체" | "찜">("전체");
+  const [favoriteIds, setFavoriteIds] = useState<number[]>([]); // E에서 바꿔요
+
+  function toggleFavorite(id: number) {
+    setFavoriteIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  }
 
   async function loadMovies() {
     setStatus("loading");
@@ -63,7 +71,7 @@ function App() {
     }
     return (
       <div className="min-h-screen bg-slate-950 text-white">
-        <Header />
+        <Header favoriteCount={favoriteIds.length} />
         <main className="mx-auto max-w-6xl p-6">
           <button
             onClick={() => setSelectedId(null)}
@@ -75,6 +83,9 @@ function App() {
           <Synopsis synopsis={selected.synopsis} />
           <CastList cast={selected.cast} />
           <ReviewList reviews={selected.reviews} />
+          <button onClick={() => toggleFavorite(selected.id)}>
+            {favoriteIds.includes(selected.id) ? "♥ 찜 해제" : "♡ 찜하기"}
+          </button>
         </main>
         <Footer />
       </div>
@@ -85,19 +96,26 @@ function App() {
   const visibleMovies = movies.filter(
     (movie) =>
       movie.title.toLowerCase().includes(keyword.toLowerCase()) &&
-      (genre === "전체" || movie.genres.includes(genre)),
+      (genre === "전체" || movie.genres.includes(genre)) &&
+      (tab === "전체" || favoriteIds.includes(movie.id)),
   );
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      <Header />
+      <Header favoriteCount={favoriteIds.length} />
       <main className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
         <SearchBar value={keyword} onChange={setKeyword} />
+
         <GenreFilter selected={genre} onSelect={setGenre} />
         {visibleMovies.length === 0 ? (
           <p>검색 결과가 없습니다.</p>
         ) : (
-          <MovieList movies={visibleMovies} onSelect={setSelectedId} />
+          <MovieList
+            movies={visibleMovies}
+            onSelect={setSelectedId}
+            favoriteIds={favoriteIds}
+            onToggleFavorite={toggleFavorite}
+          />
         )}
       </main>
       <Footer />

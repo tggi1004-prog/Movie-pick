@@ -4,9 +4,16 @@ import { getAverageRating } from "../utils/movie";
 type MovieCardProps = {
   movie: Movie;
   onSelect: (id: number) => void;
+  isFavorite: boolean;
+  onToggleFavorite: (id: number) => void;
 };
 
-function MovieCard({ movie, onSelect }: MovieCardProps) {
+function MovieCard({
+  movie,
+  onSelect,
+  isFavorite,
+  onToggleFavorite,
+}: MovieCardProps) {
   const hasReviews = movie.reviews.length > 0; // 리뷰가 1개 이상이면 true
 
   return (
@@ -26,6 +33,16 @@ function MovieCard({ movie, onSelect }: MovieCardProps) {
           {hasReviews ? `⭐ ${getAverageRating(movie.reviews)}` : "리뷰 없음"}
         </p>
       </div>
+      <button
+        onClick={(e) => {
+          e.stopPropagation(); // 카드 클릭으로 번지지 않게
+          onToggleFavorite(movie.id);
+        }}
+        aria-label="찜하기"
+        className="absolute right-3 top-3 text-2xl"
+      >
+        {isFavorite ? "♥" : "♡"}
+      </button>
     </article>
   );
 }
