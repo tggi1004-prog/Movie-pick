@@ -102,7 +102,11 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      <Header favoriteCount={favoriteIds.length} />
+      <Header
+        favoriteCount={favoriteIds.length}
+        tab={tab}
+        onTapChange={setTab}
+      />
       <main className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
         <SearchBar value={keyword} onChange={setKeyword} />
 

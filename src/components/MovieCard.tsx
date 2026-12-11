@@ -29,20 +29,22 @@ function MovieCard({
       <div className="p-4">
         <h3 className="font-bold">{movie.title}</h3>
         <p className="text-sm text-slate-400">{movie.genres.join(" · ")}</p>
-        <p className="mt-2 text-sm">
-          {hasReviews ? `⭐ ${getAverageRating(movie.reviews)}` : "리뷰 없음"}
-        </p>
+        <div className="mt-2 flex items-center justify-between text-sm">
+          <span>
+            {hasReviews ? `⭐ ${getAverageRating(movie.reviews)}` : "리뷰 없음"}
+          </span>
+          <button
+            onclick={(e) => {
+              e.stopPropagation();
+              onToggleFavorite(movie.id);
+            }}
+            aria-label="찜하기"
+            className="text-xl"
+          >
+            {isFavorite ? "♥" : "♡"}
+          </button>
+        </div>
       </div>
-      <button
-        onClick={(e) => {
-          e.stopPropagation(); // 카드 클릭으로 번지지 않게
-          onToggleFavorite(movie.id);
-        }}
-        aria-label="찜하기"
-        className="absolute right-3 top-3 text-2xl"
-      >
-        {isFavorite ? "♥" : "♡"}
-      </button>
     </article>
   );
 }
