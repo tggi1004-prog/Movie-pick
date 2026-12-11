@@ -5,7 +5,6 @@ type RecommendedMoviesProps = {
   movies: Movie[];
 };
 
-// 1차 미션 조건: 반복되는 카드는 map 없이 복사하여 직접 작성
 function RecommendedMovies({ movies }: RecommendedMoviesProps) {
   return (
     <section id="recommended" className="mx-auto max-w-6xl px-4 py-10 md:px-8">

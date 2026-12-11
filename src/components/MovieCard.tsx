@@ -33,8 +33,9 @@ function MovieCard({
           <span>
             {hasReviews ? `⭐ ${getAverageRating(movie.reviews)}` : "리뷰 없음"}
           </span>
+          {/* [6단계 수정] onclick → onClick (React는 대문자 C, 소문자면 클릭이 연결되지 않아요) */}
           <button
-            onclick={(e) => {
+            onClick={(e) => {
               e.stopPropagation();
               onToggleFavorite(movie.id);
             }}

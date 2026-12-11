@@ -15,7 +15,8 @@ function MovieList({
   onToggleFavorite,
 }: MovieListProps) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    // [6단계 수정] 큰 화면(lg, 1024px 이상)에서 3열 → 4열
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {movies.map((movie) => (
         <MovieCard
           key={movie.id}

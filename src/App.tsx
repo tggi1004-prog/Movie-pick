@@ -20,12 +20,21 @@ function App() {
   const [genre, setGenre] = useState<Genre | "전체">("전체");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [tab, setTab] = useState<"전체" | "찜">("전체");
-  const [favoriteIds, setFavoriteIds] = useState<number[]>([]); // E에서 바꿔요
+  const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
+    const saved = localStorage.getItem("movie-pick-favorites");
+    return saved ? JSON.parse(saved) : [];
+  });
 
   function toggleFavorite(id: number) {
     setFavoriteIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
+  }
+
+  // [6단계 추가] 탭 전환 함수: 탭을 바꾸면서 상세 화면도 닫아 목록으로 돌아가요
+  function changeTab(t: "전체" | "찜") {
+    setTab(t);
+    setSelectedId(null);
   }
 
   async function loadMovies() {
@@ -43,8 +52,9 @@ function App() {
 
   // ======================================
   useEffect(() => {
+    localStorage.setItem("movie-pick-favorites", JSON.stringify(favoriteIds));
     loadMovies();
-  }, []);
+  }, [favoriteIds]);
 
   if (status === "loading") return <p>불러오는 중...</p>;
   if (status === "error") {
@@ -71,7 +81,13 @@ function App() {
     }
     return (
       <div className="min-h-screen bg-slate-950 text-white">
-        <Header favoriteCount={favoriteIds.length} />
+        {/* [6단계 수정] 상세 화면 헤더: 탭 연결 + 섹션 링크 표시(showSectionNav) */}
+        <Header
+          favoriteCount={favoriteIds.length}
+          tab={tab}
+          onTabChange={changeTab}
+          showSectionNav
+        />
         <main className="mx-auto max-w-6xl p-6">
           <button
             onClick={() => setSelectedId(null)}
@@ -102,10 +118,11 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
+      {/* [6단계 수정] 목록 화면 헤더: 오타(onTap→onTab) 수정 + changeTab 연결 */}
       <Header
         favoriteCount={favoriteIds.length}
         tab={tab}
-        onTapChange={setTab}
+        onTabChange={changeTab}
       />
       <main className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
         <SearchBar value={keyword} onChange={setKeyword} />
