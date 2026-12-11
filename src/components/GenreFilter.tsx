@@ -12,7 +12,7 @@ const GENRES: (Genre | "전체")[] = [
 
 type GenreFilterProps = {
   selected: Genre | "전체";
-  onSelect: (genre: "전체") => void;
+  onSelect: (genre: Genre | "전체") => void;
 };
 
 function GenreFilter({ selected, onSelect }: GenreFilterProps) {

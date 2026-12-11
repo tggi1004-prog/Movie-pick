@@ -1,8 +1,10 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { useEffect, useState } from "react";
-import type { LoadStatus, Movie } from "./types";
+import type { Genre, LoadStatus, Movie } from "./types";
 import MovieList from "./components/MovieList";
+import SearchBar from "./components/SearchBar";
+import GenreFilter from "./components/GenreFilter";
 
 // App은 컴포넌트를 조립하는 역할만 담당
 // const [movies, setMovies] = useState<Movie[]>([]);
@@ -10,6 +12,8 @@ import MovieList from "./components/MovieList";
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
+  const [keyword, setKeyword] = useState<string>("");
+  const [genre, setGenre] = useState<Genre | "전체">("전체");
 
   async function loadMovies() {
     setStatus("loading");
@@ -38,11 +42,23 @@ function App() {
     );
   }
 
+  const visibleMovies = movies.filter(
+    (movie) =>
+      movie.title.toLowerCase().includes(keyword.toLowerCase()) &&
+      (genre === "전체" || movie.genres.includes(genre)),
+  );
+
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <Header />
       <main className="mx-auto max-w-6x1 p-6">
-        <MovieList movies={movies} />
+        <SearchBar value={keyword} onChange={setKeyword} />
+        <GenreFilter selected={genre} onSelect={setGenre} />
+        {visibleMovies.length === 0 ? (
+          <p>검색 결과가 없습니다.</p>
+        ) : (
+          <MovieList movies={visibleMovies} />
+        )}
       </main>
       <Footer />
     </div>
