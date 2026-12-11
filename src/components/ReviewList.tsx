@@ -5,7 +5,6 @@ type ReviewListProps = {
   reviews: Review[];
 };
 
-// 1차 미션 조건: 반복되는 카드는 map 없이 복사하여 직접 작성
 function ReviewList({ reviews }: ReviewListProps) {
   const average = getAverageRating(reviews);
 
@@ -29,58 +28,32 @@ function ReviewList({ reviews }: ReviewListProps) {
         </div>
 
         {/* 리뷰 카드 목록 */}
-        <div className="grid gap-4 md:grid-cols-3">
-          {/* 리뷰 카드 1 */}
-          <article className="flex flex-col rounded-2xl bg-white/5 p-5">
-            <div className="flex items-center justify-between">
-              <p className="font-semibold">{reviews[0].author}</p>
-              <p className="text-sm text-amber-400">
-                {toStars(reviews[0].rating)}
-              </p>
-            </div>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
-              {reviews[0].content}
-            </p>
-            <div className="mt-4 flex justify-between text-xs text-slate-500">
-              <span>{formatDate(reviews[0].createdAt)}</span>
-              <span>👍 {reviews[0].likes}</span>
-            </div>
-          </article>
-
-          {/* 리뷰 카드 2 */}
-          <article className="flex flex-col rounded-2xl bg-white/5 p-5">
-            <div className="flex items-center justify-between">
-              <p className="font-semibold">{reviews[1].author}</p>
-              <p className="text-sm text-amber-400">
-                {toStars(reviews[1].rating)}
-              </p>
-            </div>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
-              {reviews[1].content}
-            </p>
-            <div className="mt-4 flex justify-between text-xs text-slate-500">
-              <span>{formatDate(reviews[1].createdAt)}</span>
-              <span>👍 {reviews[1].likes}</span>
-            </div>
-          </article>
-
-          {/* 리뷰 카드 3 */}
-          <article className="flex flex-col rounded-2xl bg-white/5 p-5">
-            <div className="flex items-center justify-between">
-              <p className="font-semibold">{reviews[2].author}</p>
-              <p className="text-sm text-amber-400">
-                {toStars(reviews[2].rating)}
-              </p>
-            </div>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
-              {reviews[2].content}
-            </p>
-            <div className="mt-4 flex justify-between text-xs text-slate-500">
-              <span>{formatDate(reviews[2].createdAt)}</span>
-              <span>👍 {reviews[2].likes}</span>
-            </div>
-          </article>
-        </div>
+        {reviews.length === 0 ? (
+          <p className="text-slate-400">아직 리뷰가 없습니다</p>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-3">
+            {reviews.map((review) => (
+              <article
+                key={review.id}
+                className="flex flex-col rounded-2xl bg-white/5 p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold">{review.author}</p>
+                  <p className="text-sm text-amber-400">
+                    {toStars(review.rating)}
+                  </p>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">
+                  {review.content}
+                </p>
+                <div className="mt-4 flex justify-between text-xs text-slate-500">
+                  <span>{formatDate(review.createdAt)}</span>
+                  <span>👍 {review.likes}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

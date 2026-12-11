@@ -3,17 +3,21 @@ import { getAverageRating } from "../utils/movie";
 
 type MovieCardProps = {
   movie: Movie;
+  onSelect: (id: number) => void;
 };
 
-function MovieCard({ movie }: MovieCardProps) {
+function MovieCard({ movie, onSelect }: MovieCardProps) {
   const hasReviews = movie.reviews.length > 0; // 리뷰가 1개 이상이면 true
 
   return (
-    <article className="overflow-hidden rounded-2xl bg-slate-900">
+    <article
+      onClick={() => onSelect(movie.id)}
+      className="cursor-pointer overflow-hidden rounded-2xl bg-slate-900"
+    >
       <img
         src={movie.posterUrl}
         alt={movie.title}
-        className="aspect-[2/3] w-full object-cover"
+        className="aspect-[3/2] w-full object-cover"
       />
       <div className="p-4">
         <h3 className="font-bold">{movie.title}</h3>
